@@ -1,0 +1,58 @@
+:root {
+  /* Colors - Primary */
+  --cc-color-primary: #2563eb;
+  --cc-color-primary-hover: #1d4ed8;
+  --cc-color-primary-active: #1e40af;
+  --cc-color-primary-text: #ffffff;
+
+  /* Colors - Secondary */
+  --cc-color-secondary: #64748b;
+  --cc-color-secondary-hover: #475569;
+  --cc-color-secondary-active: #334155;
+  --cc-color-secondary-text: #ffffff;
+
+  /* Colors - Neutral */
+  --cc-color-neutral-50: #f8fafc;
+  --cc-color-neutral-100: #f1f5f9;
+  --cc-color-neutral-200: #e2e8f0;
+  --cc-color-neutral-300: #cbd5e1;
+  --cc-color-neutral-700: #334155;
+  --cc-color-neutral-800: #1e293b;
+  --cc-color-neutral-900: #0f172a;
+
+  /* Colors - Feedback */
+  --cc-color-danger: #dc2626;
+  --cc-color-danger-hover: #b91c1c;
+  --cc-color-success: #16a34a;
+  --cc-color-warning: #d97706;
+
+  /* Typography */
+  --cc-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --cc-font-size-sm: 0.875rem;
+  --cc-font-size-md: 1rem;
+  --cc-font-size-lg: 1.125rem;
+  --cc-font-weight-normal: 400;
+  --cc-font-weight-medium: 500;
+  --cc-font-weight-semibold: 600;
+
+  /* Spacing */
+  --cc-spacing-xs: 0.25rem;
+  --cc-spacing-sm: 0.5rem;
+  --cc-spacing-md: 0.75rem;
+  --cc-spacing-lg: 1rem;
+  --cc-spacing-xl: 1.5rem;
+
+  /* Border Radius */
+  --cc-radius-sm: 0.25rem;
+  --cc-radius-md: 0.375rem;
+  --cc-radius-lg: 0.5rem;
+  --cc-radius-full: 9999px;
+
+  /* Shadows */
+  --cc-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --cc-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+  /* Transitions */
+  --cc-transition-fast: 150ms ease;
+  --cc-transition-normal: 200ms ease;
+}

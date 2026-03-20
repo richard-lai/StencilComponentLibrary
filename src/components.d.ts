@@ -6,63 +6,110 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
-    interface MyComponent {
+    interface CcButton {
         /**
-          * The first name
+          * If `true`, the button is disabled and cannot be interacted with.
+          * @default false
          */
-        "first": string;
+        "disabled": boolean;
         /**
-          * The last name
+          * If `true`, the button displays a loading spinner and is non-interactive.
+          * @default false
          */
-        "last": string;
+        "loading": boolean;
         /**
-          * The middle name
+          * The size of the button.
+          * @default 'md'
          */
-        "middle": string;
+        "size": 'sm' | 'md' | 'lg';
+        /**
+          * The type attribute of the native button element.
+          * @default 'button'
+         */
+        "type": 'button' | 'submit' | 'reset';
+        /**
+          * The visual style variant of the button.
+          * @default 'primary'
+         */
+        "variant": 'primary' | 'secondary' | 'ghost';
     }
 }
+export interface CcButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCcButtonElement;
+}
 declare global {
-    interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
+    interface HTMLCcButtonElementEventMap {
+        "buttonClick": void;
     }
-    var HTMLMyComponentElement: {
-        prototype: HTMLMyComponentElement;
-        new (): HTMLMyComponentElement;
+    interface HTMLCcButtonElement extends Components.CcButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCcButtonElementEventMap>(type: K, listener: (this: HTMLCcButtonElement, ev: CcButtonCustomEvent<HTMLCcButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCcButtonElementEventMap>(type: K, listener: (this: HTMLCcButtonElement, ev: CcButtonCustomEvent<HTMLCcButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCcButtonElement: {
+        prototype: HTMLCcButtonElement;
+        new (): HTMLCcButtonElement;
     };
     interface HTMLElementTagNameMap {
-        "my-component": HTMLMyComponentElement;
+        "cc-button": HTMLCcButtonElement;
     }
 }
 declare namespace LocalJSX {
-    interface MyComponent {
+    interface CcButton {
         /**
-          * The first name
+          * If `true`, the button is disabled and cannot be interacted with.
+          * @default false
          */
-        "first"?: string;
+        "disabled"?: boolean;
         /**
-          * The last name
+          * If `true`, the button displays a loading spinner and is non-interactive.
+          * @default false
          */
-        "last"?: string;
+        "loading"?: boolean;
         /**
-          * The middle name
+          * Emitted when the button is clicked (and not disabled or loading).
          */
-        "middle"?: string;
+        "onButtonClick"?: (event: CcButtonCustomEvent<void>) => void;
+        /**
+          * The size of the button.
+          * @default 'md'
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+        /**
+          * The type attribute of the native button element.
+          * @default 'button'
+         */
+        "type"?: 'button' | 'submit' | 'reset';
+        /**
+          * The visual style variant of the button.
+          * @default 'primary'
+         */
+        "variant"?: 'primary' | 'secondary' | 'ghost';
     }
 
-    interface MyComponentAttributes {
-        "first": string;
-        "middle": string;
-        "last": string;
+    interface CcButtonAttributes {
+        "variant": 'primary' | 'secondary' | 'ghost';
+        "size": 'sm' | 'md' | 'lg';
+        "disabled": boolean;
+        "type": 'button' | 'submit' | 'reset';
+        "loading": boolean;
     }
 
     interface IntrinsicElements {
-        "my-component": Omit<MyComponent, keyof MyComponentAttributes> & { [K in keyof MyComponent & keyof MyComponentAttributes]?: MyComponent[K] } & { [K in keyof MyComponent & keyof MyComponentAttributes as `attr:${K}`]?: MyComponentAttributes[K] } & { [K in keyof MyComponent & keyof MyComponentAttributes as `prop:${K}`]?: MyComponent[K] };
+        "cc-button": Omit<CcButton, keyof CcButtonAttributes> & { [K in keyof CcButton & keyof CcButtonAttributes]?: CcButton[K] } & { [K in keyof CcButton & keyof CcButtonAttributes as `attr:${K}`]?: CcButtonAttributes[K] } & { [K in keyof CcButton & keyof CcButtonAttributes as `prop:${K}`]?: CcButton[K] };
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "my-component": LocalJSX.IntrinsicElements["my-component"] & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
+            "cc-button": LocalJSX.IntrinsicElements["cc-button"] & JSXBase.HTMLAttributes<HTMLCcButtonElement>;
         }
     }
 }

@@ -1,0 +1,129 @@
+/**
+ * @prop --button-bg: Override the button background color
+ * @prop --button-color: Override the button text color
+ * @prop --button-border-radius: Override the button border radius
+ * @prop --button-padding: Override the button padding
+ */
+
+:host {
+  display: inline-block;
+}
+
+.cc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cc-spacing-sm, 0.5rem);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: var(--cc-font-family, system-ui, sans-serif);
+  font-weight: var(--cc-font-weight-medium, 500);
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color var(--cc-transition-fast, 150ms ease),
+              border-color var(--cc-transition-fast, 150ms ease),
+              color var(--cc-transition-fast, 150ms ease),
+              box-shadow var(--cc-transition-fast, 150ms ease);
+  border-radius: var(--button-border-radius, var(--cc-radius-md, 0.375rem));
+  position: relative;
+}
+
+.cc-button:focus-visible {
+  outline: 2px solid var(--cc-color-primary, #2563eb);
+  outline-offset: 2px;
+}
+
+/* ---------- Variants ---------- */
+
+.cc-button--primary {
+  background-color: var(--button-bg, var(--cc-color-primary, #2563eb));
+  color: var(--button-color, var(--cc-color-primary-text, #ffffff));
+}
+
+.cc-button--primary:hover:not(:disabled) {
+  background-color: var(--cc-color-primary-hover, #1d4ed8);
+}
+
+.cc-button--primary:active:not(:disabled) {
+  background-color: var(--cc-color-primary-active, #1e40af);
+}
+
+.cc-button--secondary {
+  background-color: var(--button-bg, var(--cc-color-secondary, #64748b));
+  color: var(--button-color, var(--cc-color-secondary-text, #ffffff));
+}
+
+.cc-button--secondary:hover:not(:disabled) {
+  background-color: var(--cc-color-secondary-hover, #475569);
+}
+
+.cc-button--secondary:active:not(:disabled) {
+  background-color: var(--cc-color-secondary-active, #334155);
+}
+
+.cc-button--ghost {
+  background-color: var(--button-bg, transparent);
+  color: var(--button-color, var(--cc-color-neutral-700, #334155));
+  border-color: var(--cc-color-neutral-300, #cbd5e1);
+}
+
+.cc-button--ghost:hover:not(:disabled) {
+  background-color: var(--cc-color-neutral-100, #f1f5f9);
+}
+
+.cc-button--ghost:active:not(:disabled) {
+  background-color: var(--cc-color-neutral-200, #e2e8f0);
+}
+
+/* ---------- Sizes ---------- */
+
+.cc-button--sm {
+  padding: var(--button-padding, var(--cc-spacing-xs, 0.25rem) var(--cc-spacing-sm, 0.5rem));
+  font-size: var(--cc-font-size-sm, 0.875rem);
+  min-height: 2rem;
+}
+
+.cc-button--md {
+  padding: var(--button-padding, var(--cc-spacing-sm, 0.5rem) var(--cc-spacing-md, 0.75rem));
+  font-size: var(--cc-font-size-md, 1rem);
+  min-height: 2.5rem;
+}
+
+.cc-button--lg {
+  padding: var(--button-padding, var(--cc-spacing-md, 0.75rem) var(--cc-spacing-lg, 1rem));
+  font-size: var(--cc-font-size-lg, 1.125rem);
+  min-height: 3rem;
+}
+
+/* ---------- States ---------- */
+
+.cc-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Loading ---------- */
+
+.cc-button--loading {
+  cursor: wait;
+}
+
+.cc-button__content--hidden {
+  visibility: hidden;
+}
+
+.cc-button__spinner {
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--cc-radius-full, 9999px);
+  animation: cc-spin 0.6s linear infinite;
+}
+
+@keyframes cc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,6 +1,8 @@
 dist/
 www/
 loader/
+react/
+storybook-static/
 
 *~
 *.sw[mnpcod]
@@ -24,3 +26,5 @@ $RECYCLE.BIN/
 Thumbs.db
 UserInterfaceState.xcuserstate
 .env
+
+*storybook.log
